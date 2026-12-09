@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Ambientes virtuais
+venv/
+.venv/
+env/
+
+# Configurações locais e segredos
+.env
+config.py
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

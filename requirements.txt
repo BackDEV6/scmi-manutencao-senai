@@ -1,0 +1,2 @@
+# A interface utiliza apenas a biblioteca padrão do Python.
+# Tkinter deve estar instalado junto com a distribuição do Python.
