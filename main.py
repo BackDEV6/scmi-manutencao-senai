@@ -1,27 +1,31 @@
-"""
-Ponto de entrada do SCMI.
-Aguarda a implementação do Back-end pelo Integrante A.
+from tkinter import messagebox
 
-Após receber o DAO e o modelo, ajuste os imports e a criação das instâncias
-na função main(), conforme as instruções de INTEGRACAO_BACKEND.md.
-"""
 from interface.app import AppManutencao
+from database.conexao import ConexaoDB
+from dao.equipamento_dao import EquipamentoDAO
+from models.equipamento import Equipamento
 
 
 def main():
-    # INTEGRAÇÃO PENDENTE:
-    # from database.conexao import ConexaoDB
-    # from dao.equipamento_dao import EquipamentoDAO
-    # from models.equipamento import Equipamento
-    #
-    # conexao = ConexaoDB(...)
-    # dao = EquipamentoDAO(conexao)
-    # app = AppManutencao(dao=dao, equipamento_factory=Equipamento)
-    #
-    # Enquanto o Back-end não estiver pronto, a interface pode ser
-    # visualizada com o modo demonstrativo:
-    app = AppManutencao(dao=None)
-    app.mainloop()
+    try:
+        conexao = ConexaoDB()
+        dao = EquipamentoDAO(conexao)
+
+        app = AppManutencao(
+            dao=dao,
+            equipamento_factory=Equipamento,
+        )
+        app.mainloop()
+    except Exception as erro:
+        # Erros ocorridos antes da abertura da janela principal.
+        try:
+            messagebox.showerror(
+                "Erro ao iniciar o SCMI",
+                f"Não foi possível iniciar o sistema.\\n\\n{erro}",
+            )
+        except Exception:
+            print(f"Erro ao iniciar o SCMI: {erro}")
+        raise
 
 
 if __name__ == "__main__":

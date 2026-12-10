@@ -1,45 +1,72 @@
-# SCMI - Front-end (Integrante B)
+# SCMI - Sistema de Controle de Manutenção Industrial
 
-Interface gráfica do Sistema de Controle de Manutenção Industrial, desenvolvida
-em Python com Tkinter e separada em módulos.
+Aplicação desktop em Python/Tkinter com persistência SQLite, organizada em módulos.
 
-## Estrutura
+## Estrutura do projeto
 
 ```text
 scmi-manutencao-senai/
 ├── main.py
 ├── interface/
-│   ├── __init__.py
 │   ├── app.py
 │   ├── formulario.py
 │   └── tabela.py
+├── database/
+│   └── conexao.py
+├── models/
+│   └── equipamento.py
+├── dao/
+│   └── equipamento_dao.py
 ├── INTEGRACAO_BACKEND.md
+├── README.md
 ├── requirements.txt
 └── .gitignore
 ```
 
+## Requisitos
+
+- Python 3.10 ou superior recomendado.
+- Tkinter instalado com o Python.
+- SQLite já incluído na biblioteca padrão do Python.
+
+Não é necessário instalar pacote externo para o banco SQLite.
+
 ## Executar
 
-É necessário ter Python 3 instalado com Tkinter.
+Na raiz do projeto:
 
 ```bash
 python main.py
 ```
 
-A interface abre em modo de demonstração até que o DAO e o modelo sejam
-conectados. Consulte `INTEGRACAO_BACKEND.md`.
+Na primeira execução, o sistema cria automaticamente `database/scmi.db`
+e a tabela `equipamentos`.
 
-## Funcionalidades da interface
+## Funcionalidades
 
-- Formulário de equipamento: código, nome, setor e status.
-- Tabela `ttk.Treeview`.
-- Seleção de linha para preencher o formulário.
-- Filtro local por código de patrimônio ou setor.
-- Ações de salvar, atualizar e excluir preparadas para o DAO.
-- Confirmação de exclusão e mensagens com `messagebox`.
+- Cadastrar equipamentos.
+- Listar equipamentos cadastrados.
+- Pesquisar localmente por código de patrimônio ou setor.
+- Atualizar equipamento selecionado.
+- Excluir equipamento selecionado com confirmação.
+- Validar campos obrigatórios, status e código de patrimônio duplicado.
 
-## Divisão de responsabilidades
+## Divisão modular
 
-- Integrante B: interface Tkinter.
-- Integrante A: conexão, entidade, DAO e persistência SQLite/MySQL conforme
-  orientação do professor.
+- `interface/`: interface gráfica e eventos Tkinter.
+- `models/`: classe de domínio `Equipamento`.
+- `database/`: conexão e criação da estrutura SQLite.
+- `dao/`: comandos SQL e operações CRUD.
+- `main.py`: inicialização e injeção do DAO na interface.
+
+## Testes automatizados\n\nExecute `python -m unittest discover -s tests -v` para testar cadastro, listagem, atualização, exclusão, busca e código duplicado.\n\n## Banco de dados
+
+O arquivo `database/scmi.db` é criado localmente e ignorado pelo Git.
+Cada integrante terá seu próprio arquivo de banco local. Não versionem
+o arquivo `.db`; compartilhem o código que cria e manipula o banco.
+
+## Atenção ao requisito da atividade
+
+A versão original do documento da atividade menciona MySQL. Este pacote foi
+integrado com SQLite conforme a opção solicitada nesta conversa. Confirmem
+com o professor se a substituição do SGBD foi autorizada.
