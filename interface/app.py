@@ -95,7 +95,7 @@ class AppManutencao(tk.Tk):
 
         busca = ttk.Frame(painel_lista, style="Card.TFrame")
         busca.pack(fill="x", pady=(0, 12))
-        ttk.Label(busca, text="Pesquisar por código ou setor:",
+        ttk.Label(busca, text="Pesquisar por código:",
                   background="white").pack(side="left", padx=(0, 8))
         self.variavel_busca = tk.StringVar()
         entrada_busca = ttk.Entry(busca, textvariable=self.variavel_busca)
